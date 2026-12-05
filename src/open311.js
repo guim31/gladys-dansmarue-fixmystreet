@@ -72,8 +72,8 @@ export class Open311Client {
   constructor({ fetch: fetchImpl, now = Date.now } = {}) {
     this.fetch = fetchImpl ?? ((...args) => fetch(...args));
     this.now = now;
-    // The longest page seen: a shorter page is the last of its window.
-    this.pageCap = 0;
+    // Per server, the longest page seen: a shorter page is the last of its window.
+    this.caps = new Map();
   }
 
   /**
@@ -96,7 +96,7 @@ export class Open311Client {
     if (!Array.isArray(list)) {
       throw new Error(`${url.host} did not answer an Open311 list`);
     }
-    this.pageCap = Math.max(this.pageCap, list.length);
+    this.caps.set(serverUrl, Math.max(this.caps.get(serverUrl) ?? 0, list.length));
     const reports = list
       .map((request) => toReport(request, serverUrl))
       .filter(Boolean)
@@ -120,7 +120,8 @@ export class Open311Client {
       );
       reports.push(...page);
       // Empty, or shorter than a full page (a cap of 50 at least is known): the end.
-      if (page.length === 0 || (this.pageCap >= 50 && size < this.pageCap)) {
+      const cap = this.caps.get(serverUrl) ?? 0;
+      if (page.length === 0 || (cap >= 50 && size < cap)) {
         return { reports, complete: true, oldest: null };
       }
       const oldest = page[page.length - 1].time;

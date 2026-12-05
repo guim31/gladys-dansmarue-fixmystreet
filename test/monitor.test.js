@@ -298,3 +298,76 @@ test('onDeviceCreated publishes every state again and nudges the widget', async 
   assert.equal(state(w, 'reports_7d'), 100);
   assert.ok(w.fake.widgetRefreshes.length > refreshes);
 });
+
+// --- Review findings ----------------------------------------------------------------
+
+test('Open311: a report dated in the future is left out and does not stop the reading', async (t) => {
+  const w = await world(t, { config: OPEN311 });
+  await createAll(w);
+  const id = Number(w.monitor.data.reports[0].id);
+  w.open311.addReport(id, {
+    time: START + 400 * DAY,
+    lat: WEMBLEY.latitude,
+    long: WEMBLEY.longitude,
+  });
+  await cycle(w);
+  assert.ok(w.monitor.data.newestTime <= w.clock.now());
+  const near = w.open311.addReport(id, {
+    time: w.clock.now() - 60000,
+    lat: WEMBLEY.latitude,
+    long: WEMBLEY.longitude,
+  });
+  await cycle(w);
+  assert.equal(w.monitor.data.reports[0].id, String(near));
+  assert.equal(w.fake.sceneEvents.length, 1);
+});
+
+test('Open311: a history page that fails keeps the new reports read before it', async (t) => {
+  const open311 = createOpen311();
+  open311.cap = 10;
+  const w = await world(t, { config: OPEN311, open311 });
+  await createAll(w);
+  const id = Number(w.monitor.data.reports[0].id);
+  const near = open311.addReport(id, {
+    time: START + 20 * 60000,
+    lat: WEMBLEY.latitude,
+    long: WEMBLEY.longitude,
+  });
+  const fetch = open311.fetch;
+  open311.fetch = async (input) => {
+    const start = Date.parse(new URL(input).searchParams.get('start_date'));
+    if (start < START - 2 * DAY) {
+      throw new TypeError('fetch failed');
+    }
+    return fetch(input);
+  };
+  await cycle(w);
+  assert.ok(w.monitor.data.reports.some((r) => r.id === String(near)));
+  assert.notEqual(w.monitor.data.backfillCursor, null);
+});
+
+test('Open311: the page size is learnt per server', async (t) => {
+  const w = await world(t, { config: OPEN311 });
+  const other = createOpen311();
+  other.cap = 20;
+  w.open311.fetch = other.fetch;
+  await w.fake.configUpdated({
+    ...OPEN311,
+    open311_url: 'https://www.fixmystreet.com/open311/v2/requests.json?jurisdiction_id=other',
+  });
+  assert.notEqual(w.monitor.data.backfillCursor, null, 'a full page of 20 is not the last');
+});
+
+test('a reading restored from /data is shown even when the source is down at boot', async (t) => {
+  const first = await world(t);
+  await first.app.stop();
+  const dmr = createDansMaRue();
+  dmr.down = 503;
+  const again = await world(t, { dataDir: first.dataDir, dmr });
+  await createAll(again);
+  assert.equal(state(again, 'reports_7d'), 100);
+  assert.equal(again.fake.connectionStatus.connected, false);
+  const ack = await again.fake.sceneAction('read_reports', {});
+  assert.equal(ack.success, false, 'old figures are not given as fresh');
+  assert.match(ack.error.fr, /DansMaRue ne répond pas/);
+});

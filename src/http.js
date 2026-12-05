@@ -6,6 +6,9 @@
 export const USER_AGENT =
   'gladys-dansmarue-fixmystreet (+https://github.com/guim31/gladys-dansmarue-fixmystreet)';
 
+// A server asking to wait longer is asked again after this.
+const MAX_RETRY_AFTER_MS = 6 * 60 * 60 * 1000;
+
 export class HttpError extends Error {
   constructor(message, { status = null, retryAfterMs = null } = {}) {
     super(message);
@@ -22,10 +25,10 @@ export function retryAfterMs(value, now = Date.now()) {
   }
   const seconds = Number(value);
   if (Number.isFinite(seconds) && seconds >= 0) {
-    return seconds * 1000;
+    return Math.min(MAX_RETRY_AFTER_MS, seconds * 1000);
   }
   const date = Date.parse(value);
-  return Number.isFinite(date) ? Math.max(0, date - now) : null;
+  return Number.isFinite(date) ? Math.min(MAX_RETRY_AFTER_MS, Math.max(0, date - now)) : null;
 }
 
 /**

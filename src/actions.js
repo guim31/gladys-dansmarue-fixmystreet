@@ -18,7 +18,7 @@ export const SCENE_ACTION = 'read_reports';
 
 /** Outputs `text`, `count_7d`, `count_30d`. */
 export async function readReports(monitor) {
-  const { view } = await monitor.fresh();
+  const { view, stale } = await monitor.fresh();
   const source = monitor.sourceName;
   if (!view.ready) {
     const center = await monitor.center();
@@ -32,6 +32,13 @@ export async function readReports(monitor) {
     }
     logger.info(`Reports asked by a scene: not available (${reason})`);
     throw new ActionFailure(render(STATUS, reason, { source }));
+  }
+  if (stale) {
+    // The source does not answer now: old figures are not given as fresh.
+    logger.info('Reports asked by a scene: the source does not answer');
+    throw new ActionFailure(
+      render(STATUS, monitor.rateLimited ? 'rateLimited' : 'apiDown', { source }),
+    );
   }
   if (view.total7 === null || view.total30 === null) {
     logger.info('Reports asked by a scene: the history is still being read');

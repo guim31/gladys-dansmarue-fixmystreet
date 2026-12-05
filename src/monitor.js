@@ -87,6 +87,8 @@ export const BACKFILL_PAGES = 6;
 // The new reports are read from the newest one read minus this.
 const OVERLAP_MS = HOUR;
 const RETENTION_MS = 30 * DAY;
+// A report dated later than this after now is left out.
+const FUTURE_MS = 10 * MINUTE;
 // DansMaRue: a report dated this many days before the previous newest date is news.
 const DMR_FRESH_DAYS = 2;
 // Scene events fired by one cycle at most: the core takes 300 a minute.
@@ -141,6 +143,7 @@ export class Monitor {
     this.lastCycleAt = -Infinity;
     this.pausedUntil = 0;
     this.rateLimited = false;
+    this.restored = false;
     this.house = undefined;
     this.houseReadAt = -Infinity;
     this.statusKey = undefined;
@@ -186,8 +189,10 @@ export class Monitor {
   async start(config) {
     this.config = config;
     const saved = await this.store.load();
-    if (saved?.version === 1 && typeof saved.signature === 'string') {
+    if (saved?.version === 1 && typeof saved.signature === 'string' && saved.seeded) {
       this.data = { ...emptyData(), ...saved };
+      // Shown until the first cycle, even if the source is down at boot.
+      this.restored = true;
     }
     await this.publishDiscovered();
     logger.info(
@@ -328,6 +333,7 @@ export class Monitor {
       // A new zone: read from scratch, and taken as known (no trigger).
       this.data = emptyData(signature);
       this.lastSuccessAt = null;
+      this.restored = false;
     }
     if (now < this.pausedUntil) {
       logger.debug('Paused after a 429: no request this cycle');
@@ -427,40 +433,54 @@ export class Monitor {
         }
       }
     };
+    // A report dated in the future (a server's clock) would stop the forward reads.
+    const valid = (reports) => reports.filter((report) => report.time <= now + FUTURE_MS);
+    const newestOf = (reports, floor) =>
+      Math.min(now, Math.max(floor, ...reports.map((report) => report.time)));
     let news = [];
-    if (data.newestTime === null) {
+    const first = data.newestTime === null;
+    if (first) {
       // First reading: the newest pages, then the rest of the history later.
       const read = await this.open311.range(url, { start: start30, maxPages: BACKFILL_PAGES });
-      keep(read.reports);
-      data.newestTime = Math.max(now - OVERLAP_MS, ...read.reports.map((r) => r.time));
+      const reports = valid(read.reports);
+      keep(reports);
+      data.newestTime = newestOf(reports, now - OVERLAP_MS);
       data.backfillCursor = read.complete ? null : read.oldest;
     } else {
       const read = await this.open311.range(url, {
         start: Math.max(start30, data.newestTime - OVERLAP_MS),
         maxPages: FORWARD_PAGES,
       });
-      if (!read.complete) {
-        logger.debug('More new reports than the page cap: the oldest ones are skipped');
-      }
-      keep(read.reports);
+      const reports = valid(read.reports);
+      keep(reports);
       const freshMs = Math.max(this.timings.freshMs, 2 * this.config.refreshMinutes * MINUTE);
       // Below the history cursor, the reports are not read yet: not news.
       const cursor = data.backfillCursor;
       news = kept.filter(
         (report) => now - report.time <= freshMs && (cursor === null || report.time > cursor),
       );
-      data.newestTime = Math.max(data.newestTime, ...read.reports.map((r) => r.time));
-      if (data.backfillCursor !== null) {
+      data.newestTime = newestOf(reports, data.newestTime);
+      if (!read.complete) {
+        // A long outage: the gap is read again as history (counters wait, no trigger).
+        logger.warn('More new reports than the pages read: the gap is read again as history');
+        data.backfillCursor = read.oldest;
+      }
+    }
+    if (!first && data.backfillCursor !== null) {
+      try {
         const history = await this.open311.range(url, {
           start: start30,
           end: data.backfillCursor,
           maxPages: BACKFILL_PAGES,
         });
-        keep(history.reports);
+        keep(valid(history.reports));
         data.backfillCursor = history.complete ? null : history.oldest;
         if (data.backfillCursor === null) {
           logger.debug('Open311: the history of 30 days is read');
         }
+      } catch (err) {
+        // The new reports read above are kept; the history goes on next time.
+        logger.debug(`Open311 history not read this cycle: ${err.message}`);
       }
     }
     data.reports = [...kept, ...data.reports]
@@ -497,6 +517,11 @@ export class Monitor {
       .map((keyword) => keyword.key);
   }
 
+  /** A successful cycle, or a reading restored from /data at start. */
+  hasReading() {
+    return this.lastSuccessAt !== null || this.restored;
+  }
+
   /** Open311: is the history read back to `time`? */
   covered(time) {
     return this.data.backfillCursor === null || this.data.backfillCursor <= time;
@@ -510,7 +535,7 @@ export class Monitor {
   view() {
     const data = this.data;
     if (this.config.source === 'dansmarue') {
-      const ready = data.newest !== null && data.signature !== null && this.lastSuccessAt !== null;
+      const ready = data.newest !== null && this.hasReading();
       return {
         ready,
         total7: ready ? sum(data.counts7) : null,
@@ -523,7 +548,7 @@ export class Monitor {
         dataDate: ready ? data.newest : null,
       };
     }
-    const ready = data.newestTime !== null && this.lastSuccessAt !== null;
+    const ready = data.newestTime !== null && this.hasReading();
     const now = this.now();
     const since7 = now - 7 * DAY;
     const since30 = now - RETENTION_MS;
@@ -651,8 +676,13 @@ export class Monitor {
     if (key === this.statusKey) {
       return;
     }
-    this.statusKey = key;
-    await this.gladys.setConnectionStatus(connected, message).catch(() => {});
+    try {
+      await this.gladys.setConnectionStatus(connected, message);
+      // Only once accepted: a refused status is sent again at the next cycle.
+      this.statusKey = key;
+    } catch (err) {
+      logger.debug(`Cannot publish the connection status: ${err.message}`);
+    }
   }
 
   // --- Gladys events -----------------------------------------------------------
