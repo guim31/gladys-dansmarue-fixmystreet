@@ -169,3 +169,12 @@ test('Retry-After in seconds or as a date', () => {
   );
   assert.equal(retryAfterMs(null), null);
 });
+
+test('Open311: a FixMyStreet link only over https (the core drops other links)', () => {
+  const request = { service_request_id: 7, requested_datetime: '2026-12-05T08:00:00Z' };
+  assert.equal(
+    toReport(request, 'https://www.fixmystreet.com/open311/v2/requests.json').url,
+    'https://www.fixmystreet.com/report/7',
+  );
+  assert.equal(toReport(request, 'http://fixmystreet.example/requests.json').url, null);
+});

@@ -37,7 +37,7 @@ const clean = (text, max) => {
 /** The page of a report on a FixMyStreet server ("/report/<id>"), else null. */
 export function reportUrl(serverUrl, id) {
   const url = new URL(serverUrl);
-  return /fixmystreet/i.test(url.hostname)
+  return url.protocol === 'https:' && /fixmystreet/i.test(url.hostname)
     ? `${url.origin}/report/${encodeURIComponent(id)}`
     : null;
 }
