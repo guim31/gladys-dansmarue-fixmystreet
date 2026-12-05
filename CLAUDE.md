@@ -32,15 +32,22 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
-src/scenes.js                     scene action handlers (manifest `scene_actions`)
-src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/app.js                        registers every handler on the SDK (or its fake Gladys)
+src/monitor.js                    the cycles, states, trigger, connection status, centre
+src/dansmarue.js                  DansMaRue client (opendata.paris.fr, Explore API v2.1)
+src/open311.js                    Open311 GeoReport v2 client (FixMyStreet and others)
+src/http.js                       JSON GET with timeout, User-Agent, errors without the query
+src/device.js                     the device and its features
+src/types.js                      the DansMaRue types: stable keys, labels, names
+src/messages.js                   texts in en/fr/de/es, formatting, ActionFailure
+src/actions.js                    scene action `read_reports`
+src/widgets.js                    dashboard widget `reports`
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
-gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+src/store.js                      /data/reports.json (atomic, coalesced writes)
+src/geo.js                        great-circle distance
+gladys-assistant-integration.json manifest: name, config_schema, trigger, action, widget...
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and fake servers
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 
@@ -259,3 +266,27 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
 - Docs `en`, `fr`, `de`, `es` avec les mêmes sections.
 - Chauffe, ouverture, sécurité : ne rien rendre pilotable « comme un thermostat » ou par un assistant
   vocal quand une erreur serait dangereuse (leçon d'OctoPrint).
+
+## Cette intégration : DansMaRue / FixMyStreet
+
+- **DansMaRue** (`opendata.paris.fr`, jeu `dans-ma-rue`, ODbL, sans clé) : les données ont **trois mois
+  de retard** (« à J − 3 mois », reconstruites chaque matin, `metas.default.data_processed`) et sont datées
+  au jour (`datedecl`, sans heure). Les fenêtres 7/30 jours se terminent donc à la date la plus récente du
+  jeu entier (`max(datedecl)`), jamais à aujourd'hui (qui donnerait toujours zéro). Filtrage serveur :
+  `within_distance(geo_point_2d, geom'POINT(lon lat)', 500m)`, `datedecl >= date'…'`, `type IN ("…")`.
+  Comptages par `group_by=type` (500 m autour de l'Hôtel de Ville : ~1 200 signalements en 30 jours,
+  16 000 à 2 km : ne jamais tout télécharger). Une agrégation sans `group_by` renvoie la même ligne
+  répétée : `limit=1`. `records` est plafonné à 100 par page.
+- **Open311 GeoReport v2** : **aucun filtre géographique** (vérifié sur FixMyStreet : `lat`/`long`/`radius`
+  ignorés), donc lecture de tout le serveur par `start_date`/`end_date` puis filtrage local. FixMyStreet :
+  page de 1000, ~12 s par page pleine, ~1 500 signalements par jour, réponse enveloppée
+  `{ service_requests: [...] }`, `lat`/`long` en chaînes, pas d'adresse (un `title`), page publique
+  `/report/<id>`. San Francisco renvoie le tableau nu de la spécification, coordonnées numériques. Un
+  serveur qui ignore les dates renvoie la même page : la pagination s'arrête quand le curseur n'avance plus.
+- Historique Open311 de 30 jours lu à reculons, 6 pages toutes les 5 minutes ; les compteurs ne sont
+  publiés qu'une fois leur fenêtre lue en entier, et un signalement sous le curseur d'historique n'est
+  jamais une nouveauté (sinon la fenêtre de recouvrement d'une heure déclenchait à tort).
+- Le déclencheur ne part jamais à la première lecture d'une zone (signature : source, URL, centre, rayon,
+  types) ; changer de zone relit tout sans déclencher.
+- Le centre (maison ou coordonnées) ne doit jamais apparaître dans les journaux : `http.js` ne cite que
+  l'hôte, jamais la requête.

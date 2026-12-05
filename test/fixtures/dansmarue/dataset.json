@@ -1,0 +1,13 @@
+{
+  "dataset_id": "dans-ma-rue",
+  "metas": {
+    "default": {
+      "title": "Dans Ma Rue - Anomalies signalées",
+      "publisher": "Ville de Paris",
+      "license": "Open Database License (ODbL)",
+      "modified": "2026-12-04T07:01:26+00:00",
+      "data_processed": "2026-12-04T07:01:26+00:00",
+      "records_count": 1784622
+    }
+  }
+}

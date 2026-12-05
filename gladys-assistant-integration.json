@@ -1,177 +1,807 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "DansMaRue / FixMyStreet",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Street reports around your home: DansMaRue (Paris) and FixMyStreet or any Open311 server.",
+    "fr": "Signalements de voirie autour de chez vous : DansMaRue (Paris), FixMyStreet ou un serveur Open311.",
+    "de": "Straßenmeldungen rund um dein Zuhause: DansMaRue (Paris), FixMyStreet oder ein Open311-Server.",
+    "es": "Avisos de la vía pública cerca de su casa: DansMaRue (París), FixMyStreet o un servidor Open311."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
-  "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
-  "transports": ["local", "cloud"],
+  "docker_image": "ghcr.io/guim31/gladys-dansmarue-fixmystreet:1.0.0",
+  "gladys_version": ">=5.3.0",
+  "cover_image": "https://raw.githubusercontent.com/guim31/gladys-dansmarue-fixmystreet/main/cover.png",
+  "categories": ["services"],
+  "countries": ["FR", "GB"],
+  "transports": ["cloud"],
+  "location": true,
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Reports around you",
+        "fr": "Les signalements autour de vous",
+        "de": "Meldungen in deiner Nähe",
+        "es": "Los avisos a su alrededor"
       },
-      "links": [
+      "description": {
+        "en": "The street reports (litter, graffiti, potholes, broken lights…) made around your home: counts over 7 and 30 days, the latest one, a scene trigger for each new one and a widget. Read only. Save, then create the device in the Discover tab.",
+        "fr": "Les signalements de voirie (déchets, tags, nids-de-poule, éclairage…) faits autour de chez vous : nombre sur 7 et 30 jours, le dernier, un déclencheur à chaque nouveau et un widget. Lecture seule. Enregistrez, puis créez l'appareil dans l'onglet Découverte.",
+        "de": "Die Straßenmeldungen (Müll, Graffiti, Schlaglöcher, defekte Lampen…) rund um dein Zuhause: Anzahl über 7 und 30 Tage, die neueste, ein Szenen-Auslöser bei jeder neuen und ein Widget. Nur lesend. Speichere und lege dann das Gerät im Tab „Entdecken“ an.",
+        "es": "Los avisos de la vía pública (basura, grafitis, baches, farolas…) hechos alrededor de su casa: número en 7 y 30 días, el último, un disparador por cada nuevo y un widget. Solo lectura. Guarde y cree el dispositivo en la pestaña Descubrir."
+      }
+    },
+    {
+      "key": "source",
+      "type": "select",
+      "required": true,
+      "default": "dansmarue",
+      "label": {
+        "en": "Source",
+        "fr": "Source",
+        "de": "Quelle",
+        "es": "Fuente"
+      },
+      "description": {
+        "en": "DansMaRue: Paris only, published three months late. Open311: FixMyStreet (UK) or another city server, live.",
+        "fr": "DansMaRue : Paris seulement, publié avec trois mois de retard. Open311 : FixMyStreet (Royaume-Uni) ou un autre serveur de ville, en direct.",
+        "de": "DansMaRue: nur Paris, mit drei Monaten Verspätung. Open311: FixMyStreet (Vereinigtes Königreich) oder ein anderer Stadtserver, live.",
+        "es": "DansMaRue: solo París, publicado con tres meses de retraso. Open311: FixMyStreet (Reino Unido) u otro servidor municipal, en directo."
+      },
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "dansmarue",
+          "label": {
+            "en": "DansMaRue (Paris)",
+            "fr": "DansMaRue (Paris)",
+            "de": "DansMaRue (Paris)",
+            "es": "DansMaRue (París)"
+          }
+        },
+        {
+          "value": "open311",
+          "label": {
+            "en": "FixMyStreet / Open311",
+            "fr": "FixMyStreet / Open311",
+            "de": "FixMyStreet / Open311",
+            "es": "FixMyStreet / Open311"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "open311_url",
+      "type": "string",
+      "required": false,
+      "default": "https://www.fixmystreet.com/open311/v2/requests.json?jurisdiction_id=fixmystreet",
+      "label": {
+        "en": "Open311 server",
+        "fr": "Serveur Open311",
+        "de": "Open311-Server",
+        "es": "Servidor Open311"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Open311 only: the address of the requests.json of the server (GeoReport v2), with its jurisdiction_id if it needs one. FixMyStreet by default.",
+        "fr": "Open311 seulement : l'adresse du requests.json du serveur (GeoReport v2), avec son jurisdiction_id s'il en demande un. FixMyStreet par défaut.",
+        "de": "Nur Open311: die Adresse der requests.json des Servers (GeoReport v2), mit jurisdiction_id, falls nötig. Standardmäßig FixMyStreet.",
+        "es": "Solo Open311: la dirección del requests.json del servidor (GeoReport v2), con su jurisdiction_id si lo necesita. FixMyStreet por defecto."
+      },
+      "placeholder": {
+        "en": "https://…/open311/v2/requests.json",
+        "fr": "https://…/open311/v2/requests.json",
+        "de": "https://…/open311/v2/requests.json",
+        "es": "https://…/open311/v2/requests.json"
+      }
+    },
+    {
+      "key": "latitude",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "label": {
+        "en": "Latitude",
+        "fr": "Latitude",
+        "de": "Breitengrad",
+        "es": "Latitud"
+      },
+      "description": {
+        "en": "Empty: the location of your house in Gladys.",
+        "fr": "Vide : la position de votre maison dans Gladys.",
+        "de": "Leer: der Standort deines Hauses in Gladys.",
+        "es": "Vacío: la ubicación de su casa en Gladys."
+      },
+      "placeholder": {
+        "en": "48.8566",
+        "fr": "48,8566",
+        "de": "48,8566",
+        "es": "48,8566"
+      }
     },
     {
       "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "type": "string",
+      "required": false,
+      "default": "",
+      "label": {
+        "en": "Longitude",
+        "fr": "Longitude",
+        "de": "Längengrad",
+        "es": "Longitud"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Empty: the location of your house in Gladys.",
+        "fr": "Vide : la position de votre maison dans Gladys.",
+        "de": "Leer: der Standort deines Hauses in Gladys.",
+        "es": "Vacío: la ubicación de su casa en Gladys."
+      },
+      "placeholder": {
+        "en": "2.3522",
+        "fr": "2,3522",
+        "de": "2,3522",
+        "es": "2,3522"
+      }
     },
     {
-      "key": "unit",
+      "key": "radius",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "required": true,
+      "default": "500",
+      "label": {
+        "en": "Radius",
+        "fr": "Rayon",
+        "de": "Radius",
+        "es": "Radio"
+      },
+      "description": {
+        "en": "Around the centre. In Paris, 500 m already holds hundreds of reports a month.",
+        "fr": "Autour du centre. À Paris, 500 m comptent déjà des centaines de signalements par mois.",
+        "de": "Um den Mittelpunkt. In Paris enthalten 500 m schon Hunderte Meldungen pro Monat.",
+        "es": "Alrededor del centro. En París, 500 m ya suman cientos de avisos al mes."
+      },
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "100",
+          "label": {
+            "en": "100 m",
+            "fr": "100 m",
+            "de": "100 m",
+            "es": "100 m"
+          }
+        },
+        {
+          "value": "200",
+          "label": {
+            "en": "200 m",
+            "fr": "200 m",
+            "de": "200 m",
+            "es": "200 m"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "300 m",
+            "fr": "300 m",
+            "de": "300 m",
+            "es": "300 m"
+          }
+        },
+        {
+          "value": "500",
+          "label": {
+            "en": "500 m",
+            "fr": "500 m",
+            "de": "500 m",
+            "es": "500 m"
+          }
+        },
+        {
+          "value": "1000",
+          "label": {
+            "en": "1 km",
+            "fr": "1 km",
+            "de": "1 km",
+            "es": "1 km"
+          }
+        },
+        {
+          "value": "2000",
+          "label": {
+            "en": "2 km",
+            "fr": "2 km",
+            "de": "2 km",
+            "es": "2 km"
+          }
+        },
+        {
+          "value": "5000",
+          "label": {
+            "en": "5 km",
+            "fr": "5 km",
+            "de": "5 km",
+            "es": "5 km"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
+      "key": "dansmarue_types",
+      "type": "multi_select",
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
+      "default": [],
+      "label": {
+        "en": "DansMaRue types followed",
+        "fr": "Types DansMaRue suivis",
+        "de": "Verfolgte DansMaRue-Typen",
+        "es": "Tipos DansMaRue seguidos"
+      },
+      "description": {
+        "en": "DansMaRue only. Empty: every type. Each type chosen filters the reports and gets its own 30-day counter.",
+        "fr": "DansMaRue seulement. Vide : tous les types. Chaque type choisi filtre les signalements et a son compteur sur 30 jours.",
+        "de": "Nur DansMaRue. Leer: alle Typen. Jeder gewählte Typ filtert die Meldungen und bekommt einen eigenen 30-Tage-Zähler.",
+        "es": "Solo DansMaRue. Vacío: todos los tipos. Cada tipo elegido filtra los avisos y tiene su propio contador de 30 días."
+      },
+      "options": [
+        {
+          "value": "abandoned_objects",
+          "label": {
+            "en": "Abandoned objects",
+            "fr": "Objets abandonnés",
+            "de": "Abgestellte Gegenstände",
+            "es": "Objetos abandonados"
+          }
+        },
+        {
+          "value": "graffiti",
+          "label": {
+            "en": "Graffiti and posters",
+            "fr": "Graffitis et affiches",
+            "de": "Graffiti und Plakate",
+            "es": "Grafitis y carteles"
+          }
+        },
+        {
+          "value": "cleanliness",
+          "label": {
+            "en": "Cleanliness",
+            "fr": "Propreté",
+            "de": "Sauberkeit",
+            "es": "Limpieza"
+          }
+        },
+        {
+          "value": "vehicles",
+          "label": {
+            "en": "Vehicles and scooters",
+            "fr": "Autos, vélos, trottinettes",
+            "de": "Fahrzeuge und Roller",
+            "es": "Vehículos y patinetes"
+          }
+        },
+        {
+          "value": "roads",
+          "label": {
+            "en": "Roads and public space",
+            "fr": "Voirie et espace public",
+            "de": "Straße, öffentlicher Raum",
+            "es": "Vía y espacio públicos"
+          }
+        },
+        {
+          "value": "street_furniture",
+          "label": {
+            "en": "Street furniture",
+            "fr": "Mobilier urbain",
+            "de": "Stadtmobiliar",
+            "es": "Mobiliario urbano"
+          }
+        },
+        {
+          "value": "businesses",
+          "label": {
+            "en": "Shops and businesses",
+            "fr": "Activités commerciales",
+            "de": "Geschäfte und Gewerbe",
+            "es": "Comercios y actividades"
+          }
+        },
+        {
+          "value": "trees_animals",
+          "label": {
+            "en": "Trees, plants and animals",
+            "fr": "Arbres, végétaux et animaux",
+            "de": "Bäume, Pflanzen und Tiere",
+            "es": "Árboles, plantas y animales"
+          }
+        },
+        {
+          "value": "water",
+          "label": {
+            "en": "Water",
+            "fr": "Eau",
+            "de": "Wasser",
+            "es": "Agua"
+          }
+        },
+        {
+          "value": "lighting",
+          "label": {
+            "en": "Lighting and electricity",
+            "fr": "Éclairage et électricité",
+            "de": "Beleuchtung und Strom",
+            "es": "Alumbrado y electricidad"
+          }
+        }
+      ]
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
+      "key": "open311_keywords",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "label": {
+        "en": "Open311 categories followed",
+        "fr": "Catégories Open311 suivies",
+        "de": "Verfolgte Open311-Kategorien",
+        "es": "Categorías Open311 seguidas"
+      },
+      "description": {
+        "en": "Open311 only: words of the category, separated by commas (8 at most). Empty: every category. Each word filters the reports and gets its own 30-day counter.",
+        "fr": "Open311 seulement : mots de la catégorie, séparés par des virgules (8 au plus). Vide : toutes les catégories. Chaque mot filtre les signalements et a son compteur sur 30 jours.",
+        "de": "Nur Open311: Wörter der Kategorie, durch Kommas getrennt (höchstens 8). Leer: alle Kategorien. Jedes Wort filtert die Meldungen und bekommt einen eigenen 30-Tage-Zähler.",
+        "es": "Solo Open311: palabras de la categoría, separadas por comas (8 como máximo). Vacío: todas las categorías. Cada palabra filtra los avisos y tiene su propio contador de 30 días."
+      },
+      "placeholder": {
+        "en": "pothole, fly-tip, street light",
+        "fr": "pothole, fly-tip, street light",
+        "de": "pothole, fly-tip, street light",
+        "es": "pothole, fly-tip, street light"
+      }
+    },
+    {
+      "key": "refresh_interval",
+      "type": "select",
+      "required": true,
+      "default": "30",
+      "label": {
+        "en": "Refresh interval",
+        "fr": "Intervalle de mise à jour",
+        "de": "Aktualisierungsintervall",
+        "es": "Intervalo de actualización"
+      },
+      "description": {
+        "en": "DansMaRue changes once a day; FixMyStreet receives about 1,500 reports a day for all of the UK.",
+        "fr": "DansMaRue change une fois par jour ; FixMyStreet reçoit environ 1 500 signalements par jour pour tout le Royaume-Uni.",
+        "de": "DansMaRue ändert sich einmal am Tag; FixMyStreet erhält etwa 1.500 Meldungen pro Tag für das ganze Vereinigte Königreich.",
+        "es": "DansMaRue cambia una vez al día; FixMyStreet recibe unos 1.500 avisos al día para todo el Reino Unido."
+      },
+      "options": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "value": "15",
+          "label": {
+            "en": "15 minutes",
+            "fr": "15 minutes",
+            "de": "15 Minuten",
+            "es": "15 minutos"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30 minutes",
+            "fr": "30 minutes",
+            "de": "30 Minuten",
+            "es": "30 minutos"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "en": "1 hour",
+            "fr": "1 heure",
+            "de": "1 Stunde",
+            "es": "1 hora"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "3 hours",
+            "fr": "3 heures",
+            "de": "3 Stunden",
+            "es": "3 horas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "required": false,
+      "default": "fr",
+      "label": {
+        "en": "Language of the feature names",
+        "fr": "Langue des noms de fonctionnalités",
+        "de": "Sprache der Funktionsnamen",
+        "es": "Idioma de los nombres de las funciones"
+      },
+      "description": {
+        "en": "Names given to the new device and its features, and language of its texts (latest report, scene variables and sentence).",
+        "fr": "Noms donnés au nouvel appareil et à ses fonctionnalités, et langue de ses textes (dernier signalement, variables de scène et phrase).",
+        "de": "Namen des neuen Geräts und seiner Funktionen und Sprache seiner Texte (neueste Meldung, Szenenvariablen und Satz).",
+        "es": "Nombres del nuevo dispositivo y de sus funciones, e idioma de sus textos (último aviso, variables de escena y frase)."
+      },
+      "options": [
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "type": "section",
+      "label": {
+        "en": "Sources and limits",
+        "fr": "Sources et limites",
+        "de": "Quellen und Grenzen",
+        "es": "Fuentes y límites"
+      },
+      "description": {
+        "en": "DansMaRue: open data of the City of Paris (ODbL), the reports of the previous three months are missing. FixMyStreet: public Open311 API of mySociety, with no geographic filter: the 30-day history is read in about an hour after installation. Not affiliated with the City of Paris nor mySociety.",
+        "fr": "DansMaRue : open data de la Ville de Paris (ODbL), il manque les trois derniers mois. FixMyStreet : API Open311 publique de mySociety, sans filtre géographique : l'historique de 30 jours se lit en une heure environ après l'installation. Non affiliée à la Ville de Paris ni à mySociety.",
+        "de": "DansMaRue: Open Data der Stadt Paris (ODbL), die letzten drei Monate fehlen. FixMyStreet: öffentliche Open311-API von mySociety ohne geografischen Filter: Der 30-Tage-Verlauf wird in etwa einer Stunde nach der Installation gelesen. Nicht mit der Stadt Paris oder mySociety verbunden.",
+        "es": "DansMaRue: datos abiertos del Ayuntamiento de París (ODbL), faltan los tres últimos meses. FixMyStreet: API Open311 pública de mySociety, sin filtro geográfico: el historial de 30 días se lee en una hora aprox. tras la instalación. Sin afiliación con París ni mySociety."
+      },
+      "links": [
+        {
+          "url": "https://opendata.paris.fr/explore/dataset/dans-ma-rue/",
+          "label": {
+            "en": "DansMaRue open data",
+            "fr": "Open data DansMaRue",
+            "de": "DansMaRue Open Data",
+            "es": "Datos abiertos DansMaRue"
+          }
+        },
+        {
+          "url": "https://www.fixmystreet.com/",
+          "label": {
+            "en": "FixMyStreet",
+            "fr": "FixMyStreet",
+            "de": "FixMyStreet",
+            "es": "FixMyStreet"
+          }
         }
       ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_report",
+      "label": {
+        "en": "New street report nearby",
+        "fr": "Nouveau signalement à proximité",
+        "de": "Neue Straßenmeldung in der Nähe",
+        "es": "Nuevo aviso cerca"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A report not seen before appears within the radius (DansMaRue: when the data of a new day is published, three months late).",
+        "fr": "Un signalement pas encore vu apparaît dans le rayon (DansMaRue : à la publication des données d'un nouveau jour, avec trois mois de retard).",
+        "de": "Eine noch nicht gesehene Meldung erscheint im Radius (DansMaRue: wenn die Daten eines neuen Tages erscheinen, drei Monate später).",
+        "es": "Aparece en el radio un aviso no visto antes (DansMaRue: al publicarse los datos de un nuevo día, con tres meses de retraso)."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "type",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "required": false,
+          "label": {
+            "en": "Type (DansMaRue)",
+            "fr": "Type (DansMaRue)",
+            "de": "Typ (DansMaRue)",
+            "es": "Tipo (DansMaRue)"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "abandoned_objects",
+              "label": {
+                "en": "Abandoned objects",
+                "fr": "Objets abandonnés",
+                "de": "Abgestellte Gegenstände",
+                "es": "Objetos abandonados"
+              }
+            },
+            {
+              "value": "graffiti",
+              "label": {
+                "en": "Graffiti and posters",
+                "fr": "Graffitis et affiches",
+                "de": "Graffiti und Plakate",
+                "es": "Grafitis y carteles"
+              }
+            },
+            {
+              "value": "cleanliness",
+              "label": {
+                "en": "Cleanliness",
+                "fr": "Propreté",
+                "de": "Sauberkeit",
+                "es": "Limpieza"
+              }
+            },
+            {
+              "value": "vehicles",
+              "label": {
+                "en": "Vehicles and scooters",
+                "fr": "Autos, vélos, trottinettes",
+                "de": "Fahrzeuge und Roller",
+                "es": "Vehículos y patinetes"
+              }
+            },
+            {
+              "value": "roads",
+              "label": {
+                "en": "Roads and public space",
+                "fr": "Voirie et espace public",
+                "de": "Straße, öffentlicher Raum",
+                "es": "Vía y espacio públicos"
+              }
+            },
+            {
+              "value": "street_furniture",
+              "label": {
+                "en": "Street furniture",
+                "fr": "Mobilier urbain",
+                "de": "Stadtmobiliar",
+                "es": "Mobiliario urbano"
+              }
+            },
+            {
+              "value": "businesses",
+              "label": {
+                "en": "Shops and businesses",
+                "fr": "Activités commerciales",
+                "de": "Geschäfte und Gewerbe",
+                "es": "Comercios y actividades"
+              }
+            },
+            {
+              "value": "trees_animals",
+              "label": {
+                "en": "Trees, plants and animals",
+                "fr": "Arbres, végétaux et animaux",
+                "de": "Bäume, Pflanzen und Tiere",
+                "es": "Árboles, plantas y animales"
+              }
+            },
+            {
+              "value": "water",
+              "label": {
+                "en": "Water",
+                "fr": "Eau",
+                "de": "Wasser",
+                "es": "Agua"
+              }
+            },
+            {
+              "value": "lighting",
+              "label": {
+                "en": "Lighting and electricity",
+                "fr": "Éclairage et électricité",
+                "de": "Beleuchtung und Strom",
+                "es": "Alumbrado y electricidad"
+              }
+            },
+            {
+              "value": "other",
+              "label": {
+                "en": "Other (and every Open311 report)",
+                "fr": "Autre (et tout signalement Open311)",
+                "de": "Sonstiges (und jede Open311-Meldung)",
+                "es": "Otro (y todo aviso Open311)"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "source",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Source (dansmarue, open311)",
+            "fr": "Source (dansmarue, open311)",
+            "de": "Quelle (dansmarue, open311)",
+            "es": "Fuente (dansmarue, open311)"
+          }
+        },
+        {
+          "key": "type_name",
+          "type": "string",
+          "label": {
+            "en": "Type, in words",
+            "fr": "Type, en toutes lettres",
+            "de": "Typ, ausgeschrieben",
+            "es": "Tipo, en palabras"
+          }
+        },
+        {
+          "key": "detail",
+          "type": "string",
+          "label": {
+            "en": "Detail (as published)",
+            "fr": "Détail (tel que publié)",
+            "de": "Detail (wie veröffentlicht)",
+            "es": "Detalle (tal como se publicó)"
+          }
+        },
+        {
+          "key": "address",
+          "type": "string",
+          "label": {
+            "en": "Address or place",
+            "fr": "Adresse ou lieu",
+            "de": "Adresse oder Ort",
+            "es": "Dirección o lugar"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date",
+            "fr": "Date",
+            "de": "Datum",
+            "es": "Fecha"
+          }
+        },
+        {
+          "key": "distance_m",
+          "type": "number",
+          "label": {
+            "en": "Distance (m)",
+            "fr": "Distance (m)",
+            "de": "Entfernung (m)",
+            "es": "Distancia (m)"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "label": {
+            "en": "Report page (FixMyStreet)",
+            "fr": "Page du signalement (FixMyStreet)",
+            "de": "Seite der Meldung (FixMyStreet)",
+            "es": "Página del aviso (FixMyStreet)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "read_reports",
+      "label": {
+        "en": "Street reports: read the counts",
+        "fr": "Signalements : lire les chiffres",
+        "de": "Straßenmeldungen: Zahlen lesen",
+        "es": "Avisos: leer las cifras"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "The reports of the last 7 and 30 days within the radius, and the latest one, as one sentence to send by message or read aloud.",
+        "fr": "Les signalements des 7 et 30 derniers jours dans le rayon, et le dernier, en une phrase à envoyer par message ou à lire à voix haute.",
+        "de": "Die Meldungen der letzten 7 und 30 Tage im Radius und die neueste, als ein Satz zum Senden per Nachricht oder zum Vorlesen.",
+        "es": "Los avisos de los últimos 7 y 30 días en el radio, y el último, en una frase para enviar por mensaje o leer en voz alta."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "text",
+          "type": "string",
+          "label": {
+            "en": "Reports, in one sentence",
+            "fr": "Signalements, en une phrase",
+            "de": "Meldungen, in einem Satz",
+            "es": "Avisos, en una frase"
+          }
+        },
+        {
+          "key": "count_7d",
+          "type": "number",
+          "label": {
+            "en": "Reports in 7 days",
+            "fr": "Signalements sur 7 jours",
+            "de": "Meldungen in 7 Tagen",
+            "es": "Avisos en 7 días"
+          }
+        },
+        {
+          "key": "count_30d",
+          "type": "number",
+          "label": {
+            "en": "Reports in 30 days",
+            "fr": "Signalements sur 30 jours",
+            "de": "Meldungen in 30 Tagen",
+            "es": "Avisos en 30 días"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "reports",
+      "label": {
+        "en": "Street reports",
+        "fr": "Signalements de voirie",
+        "de": "Straßenmeldungen",
+        "es": "Avisos de la vía pública"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "The newest street reports within your radius, with address, date and distance.",
+        "fr": "Les derniers signalements de voirie dans votre rayon, avec adresse, date et distance.",
+        "de": "Die neuesten Straßenmeldungen in deinem Radius, mit Adresse, Datum und Entfernung.",
+        "es": "Los últimos avisos de la vía pública en su radio, con dirección, fecha y distancia."
+      },
+      "icon": "map-pin",
+      "settings": [
+        {
+          "key": "show_source",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "label": {
+            "en": "Show the source and its link",
+            "fr": "Afficher la source et son lien",
+            "de": "Quelle und Link anzeigen",
+            "es": "Mostrar la fuente y su enlace"
+          }
+        }
+      ]
     }
   ]
 }
