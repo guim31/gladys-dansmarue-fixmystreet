@@ -1,0 +1,905 @@
+{
+  "total_count": 394,
+  "results": [
+    {
+      "id_dmr": "A2026I019085",
+      "numero": 19085,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Graffitis et autocollants sur mur, fa\u00e7ade sur rue, pont et descente d'eau pluviale",
+      "adresse": "2 Rue Jean du Bellay, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.353155900440803, "lat": 48.8528439991168 }
+    },
+    {
+      "id_dmr": "A2026I018518",
+      "numero": 18518,
+      "type": "Mobiliers urbains",
+      "soustype": "Autres : Abri pour v\u00e9los (V\u00e9lobox) d\u00e9t\u00e9rior\u00e9",
+      "adresse": "19 Rue du Roi de Sicile, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3582553998596505, "lat": 48.8560999991865 }
+    },
+    {
+      "id_dmr": "A2026I018267",
+      "numero": 18267,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "8 Rue Saint-Bon, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.350609999729814, "lat": 48.85844799913098 }
+    },
+    {
+      "id_dmr": "A2026I018214",
+      "numero": 18214,
+      "type": "Voirie et espace public",
+      "soustype": "Trottoirs : Affaissement, trou, bosse, pav\u00e9 arrach\u00e9",
+      "adresse": "134 Voie Georges Pompidou, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3465199999849755, "lat": 48.857242998916654 }
+    },
+    {
+      "id_dmr": "G2026I018167",
+      "numero": 18167,
+      "type": "Propret\u00e9",
+      "soustype": "D\u00e9chets et/ou salissures divers",
+      "adresse": "7 Rue Saint-Martin, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3497870006757835, "lat": 48.8583029986263 }
+    },
+    {
+      "id_dmr": "A2026I017957",
+      "numero": 17957,
+      "type": "Mobiliers urbains",
+      "soustype": "Autres : Autre mobilier urbain d\u00e9t\u00e9rior\u00e9",
+      "adresse": "134 Voie Georges Pompidou, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.346555000097097, "lat": 48.85718499932607 }
+    },
+    {
+      "id_dmr": "A2026I017922",
+      "numero": 17922,
+      "type": "Propret\u00e9",
+      "soustype": "D\u00e9chets et/ou salissures divers",
+      "adresse": "104 Rue de Rivoli, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3471546004023653, "lat": 48.85899999911461 }
+    },
+    {
+      "id_dmr": "G2026I017313",
+      "numero": 17313,
+      "type": "Mobiliers urbains",
+      "soustype": "Autres : Kiosque ou chalet d\u00e9t\u00e9rior\u00e9",
+      "adresse": "04 Vinci Place Saint-Gervais, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3542239999631285, "lat": 48.856025999047475 }
+    },
+    {
+      "id_dmr": "A2026I017176",
+      "numero": 17176,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "42 Rue de Rivoli, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.355888800131708, "lat": 48.85662499929921 }
+    },
+    {
+      "id_dmr": "A2026I017173",
+      "numero": 17173,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Graffitis et autocollants sur mur, fa\u00e7ade sur rue, pont et descente d'eau pluviale",
+      "adresse": "1 Rue des Ursins, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3516146997204275, "lat": 48.85387999882335 }
+    },
+    {
+      "id_dmr": "G2026I017143",
+      "numero": 17143,
+      "type": "Activit\u00e9s commerciales et professionnelles",
+      "soustype": "\u00c9talages et terrasses \u00e0 usage commercial : G\u00eane \u00e0 la circulation / \u00c9talage excessif",
+      "adresse": "70 Rue Fran\u00e7ois Miron, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.358663800611657, "lat": 48.85536599869646 }
+    },
+    {
+      "id_dmr": "G2026I017140",
+      "numero": 17140,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "[] Objets appartenant \u00e0 des personnes \u00e0 la rue",
+      "adresse": "19 Quai de la Corse, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.347405199952026, "lat": 48.85565599871871 }
+    },
+    {
+      "id_dmr": "A2026I017116",
+      "numero": 17116,
+      "type": "Autos, motos, v\u00e9los, trottinettes...",
+      "soustype": "[] Deux-roues motoris\u00e9 en stationnement g\u00eanant U2",
+      "adresse": "17 Rue du Pl\u00e2tre, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.354141200271627, "lat": 48.85934399937908 }
+    },
+    {
+      "id_dmr": "G2026I017097",
+      "numero": 17097,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "2 rue Quincampoix, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.349584800192596, "lat": 48.85930999876663 }
+    },
+    {
+      "id_dmr": "S2026I017028",
+      "numero": 17028,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "6 rue Grenier sur l'Eau, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3556623002927246, "lat": 48.855369998693874 }
+    },
+    {
+      "id_dmr": "B2026I017017",
+      "numero": 17017,
+      "type": "Voirie et espace public",
+      "soustype": "Panneaux routiers : Panneau endommag\u00e9",
+      "adresse": "6 rue de la Cit\u00e9, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3471114496238825, "lat": 48.85388080898892 }
+    },
+    {
+      "id_dmr": "G2026I016905",
+      "numero": 16905,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "D\u00e9chets divers l\u00e9gers en sac ou en vrac",
+      "adresse": "41 Rue du Temple, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.353941699434513, "lat": 48.85959599921147 }
+    },
+    {
+      "id_dmr": "A2026I016843",
+      "numero": 16843,
+      "type": "Propret\u00e9",
+      "soustype": "D\u00e9chets et/ou salissures divers",
+      "adresse": "3 Rue Saint-Martin, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3497342996303567, "lat": 48.85825299888777 }
+    },
+    {
+      "id_dmr": "G2026I016695",
+      "numero": 16695,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "2 Rue Grenier sur l'Eau, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.356460000138648, "lat": 48.85500699885598 }
+    },
+    {
+      "id_dmr": "G2026I016519",
+      "numero": 16519,
+      "type": "Activit\u00e9s commerciales et professionnelles",
+      "soustype": "\u00c9talages et terrasses \u00e0 usage commercial : G\u00eane \u00e0 la circulation / \u00c9talage excessif",
+      "adresse": "70 Rue Fran\u00e7ois Miron, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.358663800611657, "lat": 48.85536599869646 }
+    },
+    {
+      "id_dmr": "G2026I016518",
+      "numero": 16518,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "1 Place du Ch\u00e2telet, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3476634001416907, "lat": 48.85770799913089 }
+    },
+    {
+      "id_dmr": "G2026I016414",
+      "numero": 16414,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "20 boulevard de S\u00e9bastopol, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3494984995625314, "lat": 48.86026799900945 }
+    },
+    {
+      "id_dmr": "G2026I016397",
+      "numero": 16397,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "16 Boulevard de S\u00e9bastopol, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3492620003372675, "lat": 48.85975599918811 }
+    },
+    {
+      "id_dmr": "G2026I016388",
+      "numero": 16388,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Cartons ou sacs de d\u00e9chets m\u00e9nagers",
+      "adresse": "16bis Boulevard de S\u00e9bastopol, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3490807999502743, "lat": 48.85988199907949 }
+    },
+    {
+      "id_dmr": "G2026I016372",
+      "numero": 16372,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Cartons ou sacs de d\u00e9chets m\u00e9nagers",
+      "adresse": "10 Boulevard de S\u00e9bastopol, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.348711500373316, "lat": 48.85920299933966 }
+    },
+    {
+      "id_dmr": "A2026I016368",
+      "numero": 16368,
+      "type": "Mobiliers urbains",
+      "soustype": "Cam\u00e9ra, tuyau ou totem de comptage d\u00e9t\u00e9rior\u00e9",
+      "adresse": "6 Rue Grenier sur l'Eau, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3558874001783026, "lat": 48.85534699914656 }
+    },
+    {
+      "id_dmr": "G2026I016347",
+      "numero": 16347,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "11 boulevard de S\u00e9bastopol, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3483059997049622, "lat": 48.85906199872358 }
+    },
+    {
+      "id_dmr": "G2026I016328",
+      "numero": 16328,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "11 boulevard de S\u00e9bastopol, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3483059997049622, "lat": 48.85906199872358 }
+    },
+    {
+      "id_dmr": "G2026I016307",
+      "numero": 16307,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Cartons ou sacs de d\u00e9chets m\u00e9nagers",
+      "adresse": "21 boulevard de S\u00e9bastopol, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.348658999772096, "lat": 48.859739999180974 }
+    },
+    {
+      "id_dmr": "G2026I016197",
+      "numero": 16197,
+      "type": "Activit\u00e9s commerciales et professionnelles",
+      "soustype": "\u00c9talages et terrasses \u00e0 usage commercial : G\u00eane \u00e0 la circulation / \u00c9talage excessif",
+      "adresse": "70 Rue Fran\u00e7ois Miron, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.358663800611657, "lat": 48.85536599869646 }
+    },
+    {
+      "id_dmr": "A2026I016039",
+      "numero": 16039,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : [] Autocollants ou graffitis sur autres supports \u00e0 analyser par la DT",
+      "adresse": "8 Rue Pernelle, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3495007000618107, "lat": 48.85864299865505 }
+    },
+    {
+      "id_dmr": "A2026I016037",
+      "numero": 16037,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Graffitis sur rideau m\u00e9tallique",
+      "adresse": "10 Rue Pernelle, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3491464001118616, "lat": 48.858679998739134 }
+    },
+    {
+      "id_dmr": "A2026I016033",
+      "numero": 16033,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Graffitis et autocollants sur mur, fa\u00e7ade sur rue, pont et descente d'eau pluviale",
+      "adresse": "11 Rue Pernelle, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3487643996438354, "lat": 48.85863499900353 }
+    },
+    {
+      "id_dmr": "G2026I015569",
+      "numero": 15569,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Cartons ou sacs de d\u00e9chets m\u00e9nagers",
+      "adresse": "40 Rue des Archives, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3561149995155253, "lat": 48.85886999926323 }
+    },
+    {
+      "id_dmr": "G2026I015322",
+      "numero": 15322,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "5 Rue de la Tacherie, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.349846600478837, "lat": 48.85749399888274 }
+    },
+    {
+      "id_dmr": "G2026I015302",
+      "numero": 15302,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "34 Rue Vieille du Temple, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3578302997642226, "lat": 48.857532999212424 }
+    },
+    {
+      "id_dmr": "A2026I015053",
+      "numero": 15053,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "22 Rue du Clo\u00eetre Saint-Merri, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3507947997677947, "lat": 48.85933999901979 }
+    },
+    {
+      "id_dmr": "A2026I015022",
+      "numero": 15022,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "[] Objets appartenant \u00e0 des personnes \u00e0 la rue",
+      "adresse": "8 Rue Saint-Bon, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.350608000449969, "lat": 48.858439999357046 }
+    },
+    {
+      "id_dmr": "A2026I014923",
+      "numero": 14923,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Gravats ou d\u00e9chets de chantier",
+      "adresse": "2 Rue Pernelle, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.350453599571794, "lat": 48.858479999047944 }
+    },
+    {
+      "id_dmr": "G2026I014813",
+      "numero": 14813,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "33 Rue du Bourg Tibourg, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3563281998801244, "lat": 48.85777699866076 }
+    },
+    {
+      "id_dmr": "G2026I014584",
+      "numero": 14584,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "4 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3493328000889147, "lat": 48.85856599905271 }
+    },
+    {
+      "id_dmr": "G2026I014579",
+      "numero": 14579,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "4 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3493328000889147, "lat": 48.85856599905271 }
+    },
+    {
+      "id_dmr": "G2026I014574",
+      "numero": 14574,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "4 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3493328000889147, "lat": 48.85856599905271 }
+    },
+    {
+      "id_dmr": "G2026I014571",
+      "numero": 14571,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "4 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3493328000889147, "lat": 48.85856599905271 }
+    },
+    {
+      "id_dmr": "G2026I014566",
+      "numero": 14566,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "4 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3492849999905254, "lat": 48.85860399927851 }
+    },
+    {
+      "id_dmr": "G2026I014562",
+      "numero": 14562,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "4 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3492849999905254, "lat": 48.85860399927851 }
+    },
+    {
+      "id_dmr": "G2026I014558",
+      "numero": 14558,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "4 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3492849999905254, "lat": 48.85860399927851 }
+    },
+    {
+      "id_dmr": "G2026I014555",
+      "numero": 14555,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "4 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3492849999905254, "lat": 48.85860399927851 }
+    },
+    {
+      "id_dmr": "G2026I014546",
+      "numero": 14546,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "18 Rue Pernelle, 75001 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3492491005136706, "lat": 48.858584998656504 }
+    },
+    {
+      "id_dmr": "A2026I014509",
+      "numero": 14509,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "75004 Rue Nicolas Flamel, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3493620000765922, "lat": 48.85862399950278 }
+    },
+    {
+      "id_dmr": "A2026I014497",
+      "numero": 14497,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "34 Rue Vieille du Temple, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.357761399490033, "lat": 48.85753599930776 }
+    },
+    {
+      "id_dmr": "A2026I014485",
+      "numero": 14485,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Graffitis et autocollants sur mur, fa\u00e7ade sur rue, pont et descente d'eau pluviale",
+      "adresse": "34 Rue Vieille du Temple, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.357761399490033, "lat": 48.85753599930776 }
+    },
+    {
+      "id_dmr": "A2026I014470",
+      "numero": 14470,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "[r\u00e9serv\u00e9 agents DPE-STPP] Affiches agraf\u00e9es, scotch\u00e9e ou attach\u00e9es",
+      "adresse": "6 Rue de Moussy, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3556599998230134, "lat": 48.85743699889453 }
+    },
+    {
+      "id_dmr": "G2026I014390",
+      "numero": 14390,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "7 Rue Saint-Bon, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.350322499437897, "lat": 48.85836799911684 }
+    },
+    {
+      "id_dmr": "S2026I014250",
+      "numero": 14250,
+      "type": "Propret\u00e9",
+      "soustype": "Propret\u00e9 du sol : D\u00e9chets et/ou salissures en pied d'arbre, dans une jardini\u00e8re ou un espace v\u00e9g\u00e9talis\u00e9",
+      "adresse": "40 rue des Archives, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3559584999547956, "lat": 48.85898199930532 }
+    },
+    {
+      "id_dmr": "G2026I014128",
+      "numero": 14128,
+      "type": "Mobiliers urbains",
+      "soustype": "WC publics  : Sanisette hors service",
+      "adresse": "126 Rue Saint-Martin, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.351351300617489, "lat": 48.86067199930775 }
+    },
+    {
+      "id_dmr": "G2026I013951",
+      "numero": 13951,
+      "type": "Propret\u00e9",
+      "soustype": "WC publics : Sanisette sale",
+      "adresse": "24 Boulevard de S\u00e9bastopol, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3495399996052684, "lat": 48.86054999941182 }
+    },
+    {
+      "id_dmr": "G2026I013937",
+      "numero": 13937,
+      "type": "Mobiliers urbains",
+      "soustype": "WC publics  : Sanisette hors service",
+      "adresse": "24 Boulevard de S\u00e9bastopol, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3495399996052684, "lat": 48.86054999941182 }
+    },
+    {
+      "id_dmr": "G2026I013887",
+      "numero": 13887,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "10 Rue Saint-Merri, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3533616004116222, "lat": 48.85917699903922 }
+    },
+    {
+      "id_dmr": "G2026I013844",
+      "numero": 13844,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "12 Rue Saint-Merri, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3530497996846975, "lat": 48.85932999910531 }
+    },
+    {
+      "id_dmr": "G2026I013809",
+      "numero": 13809,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "12 Rue Saint-Merri, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3530080001854095, "lat": 48.85934999947807 }
+    },
+    {
+      "id_dmr": "A2026I013797",
+      "numero": 13797,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "9 Rue Saint-Martin, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.349789000664263, "lat": 48.858799999192996 }
+    },
+    {
+      "id_dmr": "G2026I013794",
+      "numero": 13794,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "12 Rue Saint-Merri, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3530132995428032, "lat": 48.85934999934996 }
+    },
+    {
+      "id_dmr": "G2026I013775",
+      "numero": 13775,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "12 Rue Saint-Merri, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.352664000292104, "lat": 48.859572998820234 }
+    },
+    {
+      "id_dmr": "G2026I013743",
+      "numero": 13743,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "19 Quai de la Corse, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3474730998007773, "lat": 48.85585799929663 }
+    },
+    {
+      "id_dmr": "G2026I013728",
+      "numero": 13728,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "10 Rue Brisemiche, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.351943699584624, "lat": 48.85974499938391 }
+    },
+    {
+      "id_dmr": "G2026I013720",
+      "numero": 13720,
+      "type": "Arbres, v\u00e9g\u00e9taux et animaux",
+      "soustype": "Arbre dangereux ou en mauvais \u00e9tat",
+      "adresse": "1 Rue Aub\u00e9, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3470216006686497, "lat": 48.85519799902677 }
+    },
+    {
+      "id_dmr": "G2026I013709",
+      "numero": 13709,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "10 Rue Brisemiche, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3520590999784456, "lat": 48.85973999884063 }
+    },
+    {
+      "id_dmr": "G2026I013673",
+      "numero": 13673,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "8 Rue Grenier sur l'Eau, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3555010001681804, "lat": 48.855419999156815 }
+    },
+    {
+      "id_dmr": "G2026I013671",
+      "numero": 13671,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Borne granit",
+      "adresse": "10 Rue Brisemiche, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3517686998324803, "lat": 48.859719999383316 }
+    },
+    {
+      "id_dmr": "G2026I013640",
+      "numero": 13640,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Borne granit",
+      "adresse": "28 Rue Saint-Merri, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3518414004616273, "lat": 48.85985999905556 }
+    },
+    {
+      "id_dmr": "G2026I013592",
+      "numero": 13592,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Borne granit",
+      "adresse": "10 Rue Brisemiche, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.35224630038543, "lat": 48.859607999507666 }
+    },
+    {
+      "id_dmr": "G2026I013589",
+      "numero": 13589,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Borne granit",
+      "adresse": "10 Rue Brisemiche, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.35224630038543, "lat": 48.859607999507666 }
+    },
+    {
+      "id_dmr": "A2026I013500",
+      "numero": 13500,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "38 Rue des Archives, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.355840999421235, "lat": 48.858949999377636 }
+    },
+    {
+      "id_dmr": "A2026I013472",
+      "numero": 13472,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "14 Rue du Renard, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3525386006504916, "lat": 48.85883299886 }
+    },
+    {
+      "id_dmr": "A2026I013449",
+      "numero": 13449,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "3 Rue des Juges Consuls, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.351428700522877, "lat": 48.85880999896835 }
+    },
+    {
+      "id_dmr": "G2026I013424",
+      "numero": 13424,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "4 Place Edmond Michelet, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.350525000077968, "lat": 48.860114999512625 }
+    },
+    {
+      "id_dmr": "G2026I013381",
+      "numero": 13381,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Plaque de nom de rue",
+      "adresse": "6 Rue Aubry le Boucher, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.350399000092989, "lat": 48.86040999887827 }
+    },
+    {
+      "id_dmr": "G2026I013376",
+      "numero": 13376,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Borne granit",
+      "adresse": "2 Rue Aubry le Boucher, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3508047995137358, "lat": 48.86020999868615 }
+    },
+    {
+      "id_dmr": "G2026I013356",
+      "numero": 13356,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Plaque de nom de rue",
+      "adresse": "2 Rue Aubry le Boucher, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3508465004821684, "lat": 48.860199999309614 }
+    },
+    {
+      "id_dmr": "G2026I013328",
+      "numero": 13328,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Poubelle de rue",
+      "adresse": "4 Rue Aubry le Boucher, 75004 PARIS",
+      "datedecl": "2026-09-03",
+      "geo_point_2d": { "lon": 2.3503650002793095, "lat": 48.86026999892874 }
+    },
+    {
+      "id_dmr": "S2026I012962",
+      "numero": 12962,
+      "type": "Propret\u00e9",
+      "soustype": "\u00c9panchement d'urine",
+      "adresse": "30 rue Saint-Denis, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.348235999821305, "lat": 48.85998499907195 }
+    },
+    {
+      "id_dmr": "S2026I012959",
+      "numero": 12959,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "16 rue des Lombards, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3495623998551167, "lat": 48.85925699887744 }
+    },
+    {
+      "id_dmr": "G2026I012724",
+      "numero": 12724,
+      "type": "Propret\u00e9",
+      "soustype": "[] Patrouille propret\u00e9 Fonctionnelle",
+      "adresse": "4 Place Baudoyer, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3553798002788846, "lat": 48.855909999269564 }
+    },
+    {
+      "id_dmr": "G2026I012636",
+      "numero": 12636,
+      "type": "Arbres, v\u00e9g\u00e9taux et animaux",
+      "soustype": "Pied d'arbre : Grille d'arbre mal positionn\u00e9e",
+      "adresse": "1er Boulevard de S\u00e9bastopol, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3472579999575993, "lat": 48.857951999179605 }
+    },
+    {
+      "id_dmr": "A2026I012255",
+      "numero": 12255,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "9 Rue Saint-Martin, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3500260002314026, "lat": 48.85886399923948 }
+    },
+    {
+      "id_dmr": "G2026I012141",
+      "numero": 12141,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Objets infest\u00e9s de punaises de lit",
+      "adresse": "9 Rue Saint-Bon, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3504106999401904, "lat": 48.85851299895566 }
+    },
+    {
+      "id_dmr": "G2026I012134",
+      "numero": 12134,
+      "type": "Voirie et espace public",
+      "soustype": "Trottoirs : Affaissement, trou, bosse, pav\u00e9 arrach\u00e9",
+      "adresse": "9 Rue Saint-Bon, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3505185001041164, "lat": 48.858509999274325 }
+    },
+    {
+      "id_dmr": "G2026I011951",
+      "numero": 11951,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "29 Rue Saint Denis, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.347923300600691, "lat": 48.85989399924619 }
+    },
+    {
+      "id_dmr": "A2026I011733",
+      "numero": 11733,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : [] Autocollants ou graffitis sur autres supports \u00e0 analyser par la DT",
+      "adresse": "6 Rue Saint Denis, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3475785005485545, "lat": 48.85871999875983 }
+    },
+    {
+      "id_dmr": "A2026I011729",
+      "numero": 11729,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "10 Rue Saint Denis, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.347499799980541, "lat": 48.85856199905117 }
+    },
+    {
+      "id_dmr": "A2026I011724",
+      "numero": 11724,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Panneau routier ou signal\u00e9tique",
+      "adresse": "41 Rue de Rivoli, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3481599997411675, "lat": 48.85841399903576 }
+    },
+    {
+      "id_dmr": "A2026I011721",
+      "numero": 11721,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "41 Rue de Rivoli, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3482122002015657, "lat": 48.85845999913024 }
+    },
+    {
+      "id_dmr": "A2026I011718",
+      "numero": 11718,
+      "type": "Graffitis, tags, affiches et autocollants",
+      "soustype": "Affiches, autocollants ou graffitis sur mobilier : Autre mobilier urbain tagu\u00e9 ou affich\u00e9",
+      "adresse": "41 Rue de Rivoli, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3482790003211056, "lat": 48.85836799880161 }
+    },
+    {
+      "id_dmr": "G2026I011689",
+      "numero": 11689,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Bac roulant \u00e0 ordures m\u00e9nag\u00e8res",
+      "adresse": "22 Rue du Bourg Tibourg, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3564950999748024, "lat": 48.85754999922885 }
+    },
+    {
+      "id_dmr": "G2026I011684",
+      "numero": 11684,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "D\u00e9chets divers l\u00e9gers en sac ou en vrac",
+      "adresse": "11 Rue Grenier sur l'Eau, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.355690700609317, "lat": 48.855216999186396 }
+    },
+    {
+      "id_dmr": "G2026I011680",
+      "numero": 11680,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "[] A requalifier de ramen",
+      "adresse": "14 Rue des Barres, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.35535299937977, "lat": 48.85543999942465 }
+    },
+    {
+      "id_dmr": "G2026I011646",
+      "numero": 11646,
+      "type": "Objets abandonn\u00e9s",
+      "soustype": "Autres objets encombrants abandonn\u00e9s",
+      "adresse": "23 Rue Saint Denis, 75001 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.3477280002861476, "lat": 48.85944699894583 }
+    },
+    {
+      "id_dmr": "A2026I011586",
+      "numero": 11586,
+      "type": "Propret\u00e9",
+      "soustype": "D\u00e9chets et/ou salissures divers",
+      "adresse": "24 Promenade Maurice Car\u00eame, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.347461699539544, "lat": 48.853415998926934 }
+    },
+    {
+      "id_dmr": "A2026I011583",
+      "numero": 11583,
+      "type": "Propret\u00e9",
+      "soustype": "D\u00e9chets et/ou salissures divers",
+      "adresse": "24 Promenade Maurice Car\u00eame, 75004 PARIS",
+      "datedecl": "2026-09-02",
+      "geo_point_2d": { "lon": 2.347461699539544, "lat": 48.853415998926934 }
+    }
+  ]
+}

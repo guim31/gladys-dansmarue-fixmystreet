@@ -1,77 +1,107 @@
+// -----------------------------------------------------------------------------
+// The `reports` widget and the `read_reports` scene action, through the fake
+// Gladys: content valid for the core, its budget, its settings, and the
+// colour of the action messages (thrown = red, returned = green).
+// -----------------------------------------------------------------------------
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateWidgetContent } from '@gladysassistant/integration-sdk';
-import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
-import { buildDiscoveredDevices } from '../src/devices/index.js';
-import { simulateLanSession } from '../src/devices/plug.js';
-import { DEMO_STATUS_WIDGET, WIDGETS, refreshWidgets } from '../src/widgets.js';
-import { normalizeConfig } from '../src/config.js';
+import { SCENE_ACTION } from '../src/actions.js';
+import { WIDGET_KEY } from '../src/monitor.js';
+import { OPEN311, PARIS, createOpen311, createWorld } from './helpers/world.js';
 
-const gladys = createFakeGladys();
-const config = normalizeConfig();
-const demoStatus = WIDGETS[DEMO_STATUS_WIDGET];
+async function world(t, options = {}) {
+  const w = await createWorld(options);
+  t.after(() => w.app.stop());
+  return w;
+}
 
-// What the SDK passes to onWidgetGet, plus the config index.js adds.
-const getContent = (cfg = config) =>
-  demoStatus.get(gladys, { settings: {}, language: 'en', units: 'metric', config: cfg });
+const content = async (w, options = {}) => {
+  const ack = await w.fake.widgetGet(WIDGET_KEY, options);
+  assert.equal(ack.success, true, ack.error);
+  return ack.data.content;
+};
 
-test('the demo_status content is rendered exactly as sent', async () => {
-  // [] = nothing the core would drop, truncate or trim to the content budget.
-  assert.deepEqual(validateWidgetContent(await getContent()), []);
-});
-
-test('the degraded plug connection content is valid too', async () => {
-  simulateLanSession(false);
-  try {
-    const content = await getContent();
-    assert.deepEqual(validateWidgetContent(content), []);
-    const status = content.components.find((component) => component.type === 'status');
-    assert.ok(
-      status.items.some((item) => item.color === 'warning'),
-      'degraded shows a warning',
-    );
-  } finally {
-    simulateLanSession(true);
-  }
-});
-
-test('the live tiles reference features the integration publishes', async () => {
-  const featureIds = new Set(
-    buildDiscoveredDevices(gladys, config).flatMap((device) =>
-      device.features.map((feature) => feature.external_id),
-    ),
+test('DansMaRue widget: heading, 8 reports, the date of the data and the site', async (t) => {
+  const w = await world(t);
+  const { components } = await content(w, { language: 'fr' });
+  assert.deepEqual(validateWidgetContent({ components }), []);
+  assert.deepEqual(
+    components.map((c) => c.type),
+    ['text', 'card-list', 'text', 'button'],
   );
-  const liveTiles = (await getContent()).components.filter((c) => c.device_feature);
-  assert.ok(liveTiles.length > 0, 'the template demonstrates a device-bound tile');
-  for (const tile of liveTiles) {
-    assert.ok(featureIds.has(tile.device_feature), `unknown feature ${tile.device_feature}`);
-  }
+  assert.equal(components[0].text, '100 signalements en 7 jours · 500 m');
+  assert.equal(components[1].items.length, 8);
+  assert.equal(components[1].items[0].title, 'Graffitis et affiches');
+  assert.match(
+    components[1].items[0].subtitle,
+    /^03\/09\/2026 · \d+ m · 2 Rue Jean du Bellay, 75004 PARIS$/,
+  );
+  assert.match(components[1].items[0].description, /^Graffitis et autocollants sur mur/);
+  assert.equal(components[2].text, 'Source : DansMaRue · Données au 03/09/2026');
+  assert.equal(components[3].link.url, 'https://www.paris.fr/dansmarue');
+  const en = await content(w, { language: 'en' });
+  assert.equal(en.components[2].text, 'Source: DansMaRue · Data up to 03/09/2026');
 });
 
-test('every button action of the content is handled and answers a short toast', async () => {
-  const buttons = (await getContent()).components.filter((c) => c.type === 'button' && c.action);
-  assert.ok(buttons.length > 0, 'the template demonstrates a widget action');
-  for (const { action } of buttons) {
-    const message = await demoStatus.action(gladys, {
-      actionKey: action.key,
-      params: action.params ?? {},
-      settings: {},
-      config,
-    });
-    assert.ok(message.en, 'the toast carries at least the mandatory `en` text');
-    assert.ok(message.en.length <= 200, 'toasts are capped at 200 characters');
-  }
-});
-
-test('an unknown widget action fails, so the user sees the error', async () => {
-  await assert.rejects(
-    demoStatus.action(gladys, { actionKey: 'unknown', params: {}, settings: {}, config }),
-    /Unknown widget action/,
+test('the source can be hidden', async (t) => {
+  const w = await world(t);
+  const { components } = await content(w, { settings: { show_source: false } });
+  assert.deepEqual(
+    components.map((c) => c.type),
+    ['text', 'card-list'],
   );
 });
 
-test('refreshWidgets nudges every widget', () => {
-  const fresh = createFakeGladys();
-  refreshWidgets(fresh);
-  assert.deepEqual(fresh.fake.widgetRefreshes, Object.keys(WIDGETS));
+test('Open311 widget: FixMyStreet links, and a waiting heading while the history is read', async (t) => {
+  const w = await world(t, { config: OPEN311 });
+  const { components } = await content(w, { language: 'de' });
+  assert.deepEqual(validateWidgetContent({ components }), []);
+  assert.match(components[0].text, /^\d+ Meldungen in 7 Tagen · 2 km$/);
+  assert.match(
+    components[1].items[0].links[0].url,
+    /^https:\/\/www\.fixmystreet\.com\/report\/\d+$/,
+  );
+  assert.equal(components[3].link.url, 'https://www.fixmystreet.com');
+  const open311 = createOpen311();
+  open311.cap = 10;
+  const partial = await world(t, { config: OPEN311, open311 });
+  const waiting = await content(partial, { language: 'en' });
+  assert.equal(waiting.components[0].text, 'Reading the last 30 days…');
+});
+
+test('read_reports: one sentence and the counts (green)', async (t) => {
+  const w = await world(t);
+  const ack = await w.fake.sceneAction(SCENE_ACTION, {});
+  assert.equal(ack.success, true);
+  assert.equal(ack.data.outputs.count_7d, 100);
+  assert.match(
+    ack.data.outputs.text,
+    /^100 signalements en 7 jours et 100 en 30 jours dans un rayon de 500 m\. Le dernier : Graffitis et affiches · 2 Rue Jean du Bellay/,
+  );
+});
+
+test('read_reports fails in red, in every language, when nothing can be read', async (t) => {
+  const noHouse = await world(t, { houses: [{ ...PARIS, latitude: null, longitude: null }] });
+  const ack = await noHouse.fake.sceneAction(SCENE_ACTION, {});
+  assert.equal(ack.success, false);
+  assert.match(ack.error.fr, /position de votre maison/);
+  assert.match(ack.error.es, /ubicación de su casa/);
+
+  const down = await world(t, { connect: false });
+  down.dmr.down = 503;
+  await down.gladys.connect();
+  await down.app.ready;
+  await down.monitor.running;
+  const failed = await down.fake.sceneAction(SCENE_ACTION, {});
+  assert.equal(failed.success, false);
+  assert.match(failed.error.fr, /DansMaRue ne répond pas/);
+
+  const open311 = createOpen311();
+  open311.cap = 10;
+  const partial = await world(t, { config: OPEN311, open311 });
+  const history = await partial.fake.sceneAction(SCENE_ACTION, {});
+  assert.equal(history.success, false);
+  assert.match(history.error.en, /still being read/);
 });

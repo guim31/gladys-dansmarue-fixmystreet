@@ -1,0 +1,50 @@
+[
+  {
+    "service_request_id": "202000387258",
+    "status": "open",
+    "service_name": "Blocked driveway and illegal parking",
+    "service_code": "MTA:Parking Enforcement:General Enforcement",
+    "description": "Parked in illegal parking please tow",
+    "requested_datetime": "2026-12-05T08:54:54Z",
+    "updated_datetime": "2026-12-05T08:55:35Z",
+    "address": "78 Johnson St",
+    "lat": 37.82194703,
+    "long": -122.37353635
+  },
+  {
+    "service_request_id": "202000387257",
+    "status": "open",
+    "service_name": "Street or sidewalk cleaning",
+    "service_code": "PW:BSES:Street and Sidewalk Cleaning",
+    "description": "-- A small number of scattered small items are visible along the curb and gutter area in the foreground, confined to a limited area and collectible during a routine staff pass.",
+    "requested_datetime": "2026-12-05T08:53:45Z",
+    "updated_datetime": "2026-12-05T08:54:25Z",
+    "address": "101 Cedar St",
+    "lat": 37.7862605,
+    "long": -122.41995356
+  },
+  {
+    "service_request_id": "202000387255",
+    "status": "open",
+    "service_name": "Blocked driveway and illegal parking",
+    "service_code": "MTA:Parking Enforcement:General Enforcement",
+    "description": "Illegal parking blocking driveway",
+    "requested_datetime": "2026-12-05T08:51:05Z",
+    "updated_datetime": "2026-12-05T08:53:17Z",
+    "address": "33 Gladys St",
+    "lat": 37.73969385,
+    "long": -122.42258774
+  },
+  {
+    "service_request_id": "202000387256",
+    "status": "open",
+    "service_name": "Noise issue",
+    "service_code": "City Services:Interdepartmental:Noise",
+    "description": "Club 1015  Acceleration without G Measurements First recording Latest recording Duration 77.4 seconds 28.4 seconds RMS acceleration 0.528 m/s² 0.952 m/s² Peak acceleration 13.98 m/s² 13.13 m/s² 95th percentile 0.540 m/s² 2.106 m/s² 99th percentile 2.536 m/s² 4.473 m/s² Sampling frequency 100 Hz 100 Hz Key findings: RMS acceleration increased by 80%. The 95th percentile increased by 290%. The latest recording contains substantially stronger intermittent acceleration events.",
+    "requested_datetime": "2026-12-05T08:52:15Z",
+    "updated_datetime": "2026-12-05T08:53:12Z",
+    "address": "1015 Folsom St",
+    "lat": 37.77812029,
+    "long": -122.40576312
+  }
+]

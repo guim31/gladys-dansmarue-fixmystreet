@@ -1,0 +1,15 @@
+{
+  "total_count": 10,
+  "results": [
+    { "type": "Activit\u00e9s commerciales et professionnelles", "count": 26 },
+    { "type": "Arbres, v\u00e9g\u00e9taux et animaux", "count": 4 },
+    { "type": "Autos, motos, v\u00e9los, trottinettes...", "count": 14 },
+    { "type": "Eau", "count": 1 },
+    { "type": "Graffitis, tags, affiches et autocollants", "count": 178 },
+    { "type": "Mobiliers urbains", "count": 8 },
+    { "type": "Objets abandonn\u00e9s", "count": 98 },
+    { "type": "Propret\u00e9", "count": 47 },
+    { "type": "Voirie et espace public", "count": 16 },
+    { "type": "\u00c9clairage / \u00c9lectricit\u00e9", "count": 2 }
+  ]
+}
