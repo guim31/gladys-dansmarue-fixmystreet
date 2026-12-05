@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
 ### Added
 
 - Street reports around your home from DansMaRue (City of Paris open data,
@@ -27,4 +29,5 @@ the notes of the version's GitHub Release.
   and address.
 - Every text in English, French, German and Spanish.
 
-[Unreleased]: https://github.com/guim31/gladys-dansmarue-fixmystreet/commits/main
+[Unreleased]: https://github.com/guim31/gladys-dansmarue-fixmystreet/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/guim31/gladys-dansmarue-fixmystreet/releases/tag/v1.0.0
