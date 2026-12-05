@@ -16,7 +16,7 @@
 // Open311 (src/open311.js): the new reports of the whole server since the
 // newest one read, then the radius here. The reports of the zone are kept 30
 // days. The history of a new zone is read backwards a few pages at a time
-// (FixMyStreet: about 45 pages of 1000 for 30 days), a cycle every 5 minutes
+// (FixMyStreet: about 85 pages of 1000 for 30 days), a cycle every 5 minutes
 // until done; the 7- and 30-day counters are published only once their window
 // is read to the end, so they never show a partial count.
 //
@@ -80,10 +80,10 @@ export const DEFAULT_TIMINGS = {
   pauseMs: 15 * MINUTE,
 };
 
-// Open311 pages per cycle: the new reports (FixMyStreet: 1,500 a day, so one
+// Open311 pages per cycle: the new reports (FixMyStreet: 2,500 a day, so one
 // page per cycle), and the history.
 export const FORWARD_PAGES = 10;
-export const BACKFILL_PAGES = 6;
+export const BACKFILL_PAGES = 10;
 // The new reports are read from the newest one read minus this.
 const OVERLAP_MS = HOUR;
 const RETENTION_MS = 30 * DAY;

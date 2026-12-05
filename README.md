@@ -56,7 +56,7 @@ Gladys core ── device, states, scene events, scene action, widget
   100 newest reports of the 7 days. The radius and the types are filtered by the server
   (`within_distance`, `type IN`). The windows end at the newest date of the data, not today.
 - **Open311**: the standard has no geographic filter. Each cycle reads the reports requested since
-  the newest one read (one page on FixMyStreet, about 1,500 reports a day for the UK) and keeps those
+  the newest one read (one page on FixMyStreet, about 2,500 reports a day for the UK) and keeps those
   within the radius, for 30 days, under `/data`. The 30-day history of a new zone is read backwards,
   a few pages every 5 minutes (about an hour on FixMyStreet); the counters appear once their window
   is read in full. Both the bare array of the specification and FixMyStreet's `service_requests`

@@ -100,7 +100,7 @@ read yet.
   and the trigger fires when a new day of data appears. It tells you what was reported in your
   street, not what happens today. Paris only. Reports are dated by day, without time.
 - **Open311 has no geographic filter**: the integration reads every report of the server (about
-  1,500 a day on FixMyStreet) and keeps those within the radius. It reads gently (one page a cycle,
+  2,500 a day on FixMyStreet) and keeps those within the radius. It reads gently (one page a cycle,
   a few at a time for the history), and pauses when the server asks to.
 - The status of a report (open, fixed) is the one at the time it was read; it is not followed.
 - The positions are those given by the reporters: a report a few metres outside the radius can be

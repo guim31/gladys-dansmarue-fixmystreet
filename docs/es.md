@@ -106,7 +106,7 @@ leer nada.
   lo que se avisó en su calle, no lo que pasa hoy. Solo París. Los avisos se fechan por día, sin
   hora.
 - **Open311 no tiene filtro geográfico**: la integración lee todos los avisos del servidor (unos
-  1.500 al día en FixMyStreet) y conserva los del radio. Lee con moderación (una página por ciclo,
+  2.500 al día en FixMyStreet) y conserva los del radio. Lee con moderación (una página por ciclo,
   unas pocas a la vez para el historial) y hace una pausa cuando el servidor lo pide.
 - El estado de un aviso (abierto, reparado) es el del momento en que se leyó; no se sigue.
 - Las posiciones son las de quienes avisan: un aviso a pocos metros del borde del radio puede

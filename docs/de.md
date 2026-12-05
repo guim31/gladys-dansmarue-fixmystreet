@@ -106,7 +106,7 @@ noch nichts gelesen werden konnte.
   Straße gemeldet wurde, nicht was heute passiert. Nur Paris. Meldungen sind auf den Tag datiert, ohne
   Uhrzeit.
 - **Open311 hat keinen geografischen Filter**: Die Integration liest alle Meldungen des Servers (etwa
-  1.500 pro Tag bei FixMyStreet) und behält die im Radius. Die Integration liest schonend (eine Seite pro Zyklus,
+  2.500 pro Tag bei FixMyStreet) und behält die im Radius. Die Integration liest schonend (eine Seite pro Zyklus,
   ein paar auf einmal für den Verlauf) und pausiert, wenn der Server darum bittet.
 - Der Status einer Meldung (offen, behoben) ist der zum Zeitpunkt des Lesens; er wird nicht verfolgt.
 - Die Positionen stammen von den meldenden Personen: Eine Meldung wenige Meter außerhalb des Radius

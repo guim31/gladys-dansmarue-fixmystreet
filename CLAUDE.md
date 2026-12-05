@@ -279,11 +279,11 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
   répétée : `limit=1`. `records` est plafonné à 100 par page.
 - **Open311 GeoReport v2** : **aucun filtre géographique** (vérifié sur FixMyStreet : `lat`/`long`/`radius`
   ignorés), donc lecture de tout le serveur par `start_date`/`end_date` puis filtrage local. FixMyStreet :
-  page de 1000, ~12 s par page pleine, ~1 500 signalements par jour, réponse enveloppée
+  page de 1000, ~12 s par page pleine, ~2 500 signalements par jour, réponse enveloppée
   `{ service_requests: [...] }`, `lat`/`long` en chaînes, pas d'adresse (un `title`), page publique
   `/report/<id>`. San Francisco renvoie le tableau nu de la spécification, coordonnées numériques. Un
   serveur qui ignore les dates renvoie la même page : la pagination s'arrête quand le curseur n'avance plus.
-- Historique Open311 de 30 jours lu à reculons, 6 pages toutes les 5 minutes ; les compteurs ne sont
+- Historique Open311 de 30 jours lu à reculons, 10 pages toutes les 5 minutes (~85 pages de 1000 pour 30 jours sur FixMyStreet, ~1 h) ; les compteurs ne sont
   publiés qu'une fois leur fenêtre lue en entier, et un signalement sous le curseur d'historique n'est
   jamais une nouveauté (sinon la fenêtre de recouvrement d'une heure déclenchait à tort).
 - Le déclencheur ne part jamais à la première lecture d'une zone (signature : source, URL, centre, rayon,

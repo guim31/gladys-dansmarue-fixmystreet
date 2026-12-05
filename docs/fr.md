@@ -108,7 +108,7 @@ rouge, quand rien n'a encore pu être lu.
   apparaît. Cela dit ce qui a été signalé dans votre rue, pas ce qui se passe aujourd'hui. Paris
   seulement. Les signalements sont datés au jour, sans heure.
 - **Open311 n'a pas de filtre géographique** : l'intégration lit tous les signalements du serveur
-  (environ 1 500 par jour sur FixMyStreet) et garde ceux du rayon. Elle lit avec modération (une page
+  (environ 2 500 par jour sur FixMyStreet) et garde ceux du rayon. Elle lit avec modération (une page
   par cycle, quelques-unes à la fois pour l'historique) et fait une pause quand le serveur le demande.
 - L'état d'un signalement (ouvert, réparé) est celui du moment où il a été lu ; il n'est pas suivi.
 - Les positions sont celles des personnes qui signalent : un signalement à quelques mètres du bord
